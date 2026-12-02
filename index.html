@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hello World | 常立杭的第一个 AI 网站</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #312e81 100%);
+      font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: #fff;
+      padding: 24px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 620px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 24px;
+      padding: 56px 40px;
+      text-align: center;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 13px;
+      letter-spacing: 2px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(96, 165, 250, 0.2);
+      border: 1px solid rgba(96, 165, 250, 0.45);
+      color: #bfdbfe;
+      margin-bottom: 28px;
+    }
+
+    h1 {
+      font-size: 44px;
+      line-height: 1.25;
+      font-weight: 800;
+      background: linear-gradient(90deg, #93c5fd, #c4b5fd, #f9a8d4);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 18px;
+    }
+
+    .subtitle {
+      font-size: 17px;
+      color: #cbd5e1;
+      line-height: 1.9;
+      margin-bottom: 36px;
+    }
+
+    .time-box {
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      border-radius: 16px;
+      padding: 22px 20px;
+    }
+
+    .time-label {
+      font-size: 13px;
+      color: #94a3b8;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+
+    #server-time {
+      font-size: 26px;
+      font-weight: 700;
+      font-family: "SF Mono", Consolas, "Courier New", monospace;
+      color: #7dd3fc;
+      letter-spacing: 1px;
+    }
+
+    #time-source {
+      margin-top: 10px;
+      font-size: 12px;
+      color: #64748b;
+    }
+
+    .footer {
+      margin-top: 34px;
+      font-size: 13px;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="badge">MY FIRST AI WEBSITE</div>
+
+    <h1>Hello World！</h1>
+
+    <p class="subtitle">
+      我是 <strong>常立杭</strong><br />
+      这是我的第一个 AI 开发的网站 🚀
+    </p>
+
+    <div class="time-box">
+      <div class="time-label">当前服务器时间</div>
+      <div id="server-time">加载中…</div>
+      <div id="time-source">正在读取服务器时间</div>
+    </div>
+
+    <div class="footer">Node.js + Vercel 部署练习</div>
+  </div>
+
+  <script>
+    async function loadServerTime() {
+      const timeEl = document.getElementById('server-time');
+      const sourceEl = document.getElementById('time-source');
+      try {
+        const res = await fetch('/api/time', { cache: 'no-store' });
+        if (!res.ok) throw new Error('接口返回状态码 ' + res.status);
+        const data = await res.json();
+        timeEl.textContent = data.beijing;
+        const label = data.server === 'vercel' ? 'Vercel 服务器' : '本地服务器';
+        sourceEl.textContent = '数据来源：' + label + '（' + data.server + '）';
+      } catch (err) {
+        // 接口不可用时退回浏览器本地时间，保证页面不空白
+        timeEl.textContent = new Date().toLocaleString('zh-CN', { hour12: false });
+        sourceEl.textContent = '接口读取失败，当前显示浏览器本地时间';
+      }
+    }
+
+    loadServerTime();
+    setInterval(loadServerTime, 1000);
+  </script>
+</body>
+</html>
