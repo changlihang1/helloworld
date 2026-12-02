@@ -1,36 +1,46 @@
-# Hello World —— 我的第一个 AI 开发的网站
+# helloworld
 
-一个用 Node.js 写的极简网站，浏览器打开显示「Hello World！我是常立杭，我的第一个 AI 开发的网站」，并实时显示服务器时间。
+我的第一个 AI 开发的网站，使用 Node.js 搭建，无第三方依赖。
+
+## 功能
+
+- 浏览器访问首页显示「Hello World！我是常立杭，我的第一个 AI 开发的网站」
+- 页面实时显示当前服务器时间（每秒刷新）
+- 接口异常时自动降级为浏览器本地时间，页面不会空白
 
 ## 项目结构
 
 ```
-helloworld-clh/
-├── index.html      # 页面（含样式与前端逻辑）
-├── server.js       # 本地运行的 Node.js 服务器
-├── api/time.js     # Vercel Serverless 接口，返回服务器时间
-├── package.json    # 项目配置
+helloworld/
+├── app.js             # 本地运行用的 Node 服务，端口 3000
+├── public/index.html  # 首页静态页面（含样式与前端逻辑）
+├── api/time.js        # Vercel 服务端函数，返回服务器时间
+├── package.json       # 项目配置
 └── README.md
 ```
 
 ## 本地运行
 
 ```bash
-node server.js
+node app.js
+# 或
+npm start
 ```
 
-浏览器打开 http://localhost:3000 即可看到页面。
+启动后访问 http://localhost:3000
 
 ## 部署到 Vercel
 
-Vercel 会自动识别：
-- 根目录的 `index.html` 作为静态页面
-- `api/time.js` 自动成为 `/api/time` 接口
+把仓库导入 Vercel 即可，无需额外配置：
 
-无需额外配置，导入仓库后直接 Deploy 即可。
+- Framework Preset 选 `Other`
+- Build Command 留空
+- Output Directory 填 `public`
 
-## 技术说明
+`api/time.js` 会自动成为 `/api/time` 接口，供页面获取服务器时间。
 
-- 只用 Node 内置模块，无第三方依赖，无需 `npm install`
-- 服务器时间由 `/api/time` 接口返回，前端每秒刷新一次
-- 接口异常时自动降级为浏览器本地时间，页面不会空白
+部署成功后可通过 `https://<项目名>.vercel.app` 访问。
+
+## 技术栈
+
+Node.js（内置 http 模块）、Vercel Serverless Functions

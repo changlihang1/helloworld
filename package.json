@@ -1,11 +1,11 @@
 {
-  "name": "helloworld-clh",
+  "name": "helloworld",
   "version": "1.0.0",
   "description": "Hello World 网站 —— 我的第一个 AI 开发的网站",
-  "main": "server.js",
+  "main": "app.js",
   "scripts": {
-    "start": "node server.js",
-    "dev": "node server.js"
+    "start": "node app.js",
+    "dev": "node app.js"
   },
   "keywords": ["helloworld", "nodejs", "vercel"],
   "author": "常立杭",
